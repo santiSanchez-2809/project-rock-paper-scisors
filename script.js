@@ -1,31 +1,3 @@
-/*
-function playGame(){
-
-
-    for(let i = 0; i < 5; i++){
-        const humanSelection = getHumanChoice(); 
-        const computerSelection = getComputerChoice();
-
-        playRound(humanSelection, computerSelection); 
-    }
-
-    if(humanScore > computerScore) {
-        console.log("You won the game!");
-    } else if(humanScore === computerScore){
-        console.log("It's a draw!"); 
-    }else{
-        console.log("The computer wins the game!");
-    }
-    
-}
-playGame()
-*/
-
-/*
-    function getHumanChoice(){
-        return prompt("Rock, paper or scisors?",""); 
-    }
-    */
 
 function getComputerChoice(){
     const choices = ["rock", "paper", "scissors"]; 
@@ -67,11 +39,11 @@ function playRound(humanChoice, computerChoice){
             resultDisplay.textContent = `You lose! ${computerChoice} beats ${humanChoice}.`; 
     }   
     if(humanScore === 5){
-        resultDisplay.textContent += "\n5 rounds won! You win the game"; 
+        resultDisplay.textContent += " 5 rounds won! You win the game"; 
         humanScore = 0; 
     }
     if(computerScore === 5){
-        resultDisplay.textContent += "\n5 rounds lost! You lose to the computer"; 
+        resultDisplay.textContent += " 5 rounds lost! You lose to the computer"; 
         computerScore = 0;
     }
 }
