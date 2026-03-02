@@ -1,51 +1,6 @@
+/*
 function playGame(){
-    function getComputerChoice(){
-        let num = Math.random(); 
-        let answer;
 
-        if(num < 0.33) answer = "rock";
-        if(num >= 0.33 && num < 0.66) answer = "paper";
-        if(num >= 0.66) answer = "scisors";
-
-        return answer; 
-    }
-
-    function getHumanChoice(){
-        return prompt("Rock, paper or scisors?",""); 
-    }
-
-    function playRound(humanChoice, computerChoice){
-        humanChoice = humanChoice.toLowerCase()
-
-        let result;
-
-        if(humanChoice === "rock" && computerChoice === "scisors"
-            || humanChoice === "paper" && computerChoice === "rock"
-            || humanChoice === "scisors" && computerChoice === "paper"
-        ){
-            result = 0; 
-            humanScore++; 
-        }else if(humanChoice === computerChoice){
-            result = 1; 
-        }else{
-            result = 2;
-            computerScore++;
-        }
-
-        switch (result) {
-            case 0:
-                console.log(`You win! ${humanChoice} beats ${computerChoice}`); 
-                break;
-            case 1: 
-                console.log(`It's a draw! You both chose ${humanChoice}`); 
-                break;
-            default: 
-                console.log(`You lose! ${computerChoice} beats ${humanChoice}`); 
-        }
-    }
-    
-    let humanScore = 0;
-    let computerScore = 0;
 
     for(let i = 0; i < 5; i++){
         const humanSelection = getHumanChoice(); 
@@ -63,5 +18,71 @@ function playGame(){
     }
     
 }
-
 playGame()
+*/
+
+/*
+    function getHumanChoice(){
+        return prompt("Rock, paper or scisors?",""); 
+    }
+    */
+
+function getComputerChoice(){
+    const choices = ["rock", "paper", "scissors"]; 
+    return choices[Math.floor(Math.random() * 3)];  
+}
+
+
+let humanScore = 0;
+let computerScore = 0;
+
+
+function playRound(humanChoice, computerChoice){
+    humanChoice = humanChoice.toLowerCase()
+    let result;
+
+    let resultDisplay = document.querySelector("#result"); 
+
+    if(humanChoice === "rock" && computerChoice === "scisors"
+        || humanChoice === "paper" && computerChoice === "rock"
+        || humanChoice === "scisors" && computerChoice === "paper"
+    ){
+        result = 0; 
+        humanScore++; 
+    }else if(humanChoice === computerChoice){
+        result = 1; 
+    }else{
+        result = 2;
+        computerScore++;
+    }
+
+    switch (result) {
+        case 0:
+            resultDisplay.textContent = `You win! ${humanChoice} beats ${computerChoice}.`; 
+            break;
+        case 1: 
+            resultDisplay.textContent = `It's a draw! You both chose ${humanChoice}.`; 
+            break;
+        default: 
+            resultDisplay.textContent = `You lose! ${computerChoice} beats ${humanChoice}.`; 
+    }   
+    if(humanScore === 5){
+        resultDisplay.textContent += "\n5 rounds won! You win the game"; 
+        humanScore = 0; 
+    }
+    if(computerScore === 5){
+        resultDisplay.textContent += "\n5 rounds lost! You lose to the computer"; 
+        computerScore = 0;
+    }
+}
+
+let rockButton = document.querySelector("#rock");
+let paperButton = document.querySelector("#paper");
+let scisorsButton = document.querySelector("#scisors"); 
+
+document.querySelectorAll(".choice").forEach(button => {
+    button.addEventListener("click", (e) => {
+        const humanChoice = e.target.dataset.choice; 
+        playRound(humanChoice, getComputerChoice()); 
+    })
+})
